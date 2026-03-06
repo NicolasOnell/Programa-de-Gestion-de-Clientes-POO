@@ -1,0 +1,38 @@
+@startuml
+
+abstract class Cliente {
+    - _dni: str
+    - _nombre: str
+    - _email: str
+    - _telefono: str
+    - _fecha_registro: str
+    + dni(): str
+    + nombre(): str
+    + email(): str
+    + telefono(): str
+    + {abstract} obtener_tipo(): str
+    + {abstract} calcular_descuento(): float
+    + to_dict(): dict
+}
+
+class ClienteRegular {
+    + obtener_tipo(): str
+    + calcular_descuento(): float
+}
+
+class ClientePremium {
+    + nivel_fidelidad: int
+    + obtener_tipo(): str
+    + calcular_descuento(): float
+}
+
+class ClienteCorporativo {
+    + empresa_asociada: str
+    + obtener_tipo(): str
+    + calcular_descuento(): float
+}
+
+Cliente <|-- ClienteRegular
+Cliente <|-- ClientePremium
+Cliente <|-- ClienteCorporativo
+@enduml
